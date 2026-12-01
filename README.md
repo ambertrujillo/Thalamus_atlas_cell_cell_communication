@@ -52,7 +52,7 @@ and the pathway level.
 
 | File | Description |
 |---|---|
-| `FTD_adata.h5ad` | AnnData object containing FTD cells. Must include raw counts in `layers["counts"]` and cell-level metadata in `obs` with at least `SampleID` and an `annotation` column |
+| `thalamus_adata.h5ad` | Raw pseudobulk gene × sample count matrix. First column (`X`) contains gene names. This can be downloaded from Synapse syn78853995 |
 
 ### User Configuration
 
@@ -109,7 +109,7 @@ Identical pipeline to Script 1, applied to the Control dataset.
 
 | File | Description |
 |---|---|
-| `Control_adata.h5ad` | AnnData object containing Control cells, with the same structure as the FTD input |
+| `thalamus_adata.h5ad` | Raw pseudobulk gene × sample count matrix. First column (`X`) contains gene names. This can be downloaded from Synapse syn78853995 |
 
 ### Outputs
 

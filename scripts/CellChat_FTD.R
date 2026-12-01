@@ -2,15 +2,15 @@
 ##### Cell-cell communication using CellChat - Disease #####
 ############################################################
 
-setwd("")
-
 library(anndata)
 library(Seurat)
 library(CellChat)
 library(dplyr)
 
 ###### Load data ######
-data <- read_h5ad("FTD_adata.h5ad")
+data <- read_h5ad("thalamus_adata.h5ad")
+data <- data[data$obs$study == c("Biogen", "Marsan"), ]
+data <- data[data$obs$general_disease == "FTD", ]
 
 data$X
 counts = data$layers["counts"]
@@ -25,18 +25,18 @@ metadata = data.frame(data$obs)
 # See if rownames of metdata match column names of count matrix
 identical(colnames(norm_count_matrix), rownames(metadata)) 
 
-unique(metadata$annotation_04142026) # This is the cell annotation column, which will be used in 'group.by' below. What groups you want to find ligands and receptors in
+unique(metadata$annotation_06012026) # This is the cell annotation column, which will be used in 'group.by' below. What groups you want to find ligands and receptors in
 colnames(metadata)[colnames(metadata) == "SampleID"] <- "samples"
 
 ### Create CellChat object
-cellchat <- createCellChat(object = norm_count_matrix, meta = metadata, group.by = "annotation_04142026")
+cellchat <- createCellChat(object = norm_count_matrix, meta = metadata, group.by = "annotation_06012026")
 
-cellchat <- setIdent(cellchat, ident.use = "annotation_04142026") # set "labels" as default cell identity
+cellchat <- setIdent(cellchat, ident.use = "annotation_06012026") # set "labels" as default cell identity
 
 levels(cellchat@idents) # show factor levels of the cell labels
 groupSize <- as.numeric(table(cellchat@idents)) # number of cells in each cell group
 
-cellchat <- setIdent(cellchat, ident.use = "annotation_04142026") # set "labels" as default cell identity
+cellchat <- setIdent(cellchat, ident.use = "annotation_06012026") # set "labels" as default cell identity
 
 levels(cellchat@idents) # show factor levels of the cell labels
 groupSize <- as.numeric(table(cellchat@idents)) # number of cells in each cell group
