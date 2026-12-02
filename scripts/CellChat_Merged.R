@@ -50,7 +50,7 @@ netVisual_diffInteraction(cellchat, weight.scale = T, comparison = c("Control", 
 cell_order <- c("ExNeu RNF220+", "ExNeu RNF220-", 
                 "InNeu SOX14-", "InNeu SOX14+", 
                 "Lymphocyte", "BVC", "CP",
-                "OPC", "OL", "Astrocyte", "Microglia", "PVM")
+                "OPC", "OL", "Astrocyte", "Microglia")
 
 svglite("heatmap_cellchat_FTDvControl_strength.svg",
         width = 5, height = 5,
